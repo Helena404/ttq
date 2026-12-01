@@ -2,7 +2,6 @@
 import {
   Container,
   FormControl,
-  Icon,
   InputLabel,
   MenuItem,
   Paper,
