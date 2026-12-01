@@ -1,0 +1,98 @@
+
+import {
+  Container,
+  FormControl,
+  Icon,
+  InputLabel,
+  MenuItem,
+  Paper,
+  Select,
+  Stack,
+  Typography,
+} from '@mui/material';
+import { CurrentGame } from './components/CurrentGame';
+import { useGame } from './hooks/useGame';
+import { Queue } from './components/Queue';
+import { Players } from './components/Players';
+
+function App() {
+  const {
+    state,
+    addPlayer,
+    removePlayer,
+    playerWon,
+    updateMaxWins,
+  } = useGame();
+
+  return (
+    <Container
+      maxWidth="sm"
+      sx={{
+        py: { xs: 2, sm: 4 },
+        px: { xs: 2, sm: 3 },
+      }}
+    >
+      <Stack spacing={2.5}>
+        <Typography
+          variant="h3"
+          align="center"
+          sx={{ fontWeight: 700 }}
+          color="text.primary"
+        >
+          Очередь
+        </Typography>
+        
+        <CurrentGame
+          players={state.players}
+          currentPlayers={state.currentPlayers}
+          maxWins={state.settings.maxWins}
+          onPlayerWon={playerWon}
+        />
+
+        <Queue
+          players={state.players}
+          queue={state.queue}
+        />
+
+        <Players
+          players={state.players}
+          currentPlayers={state.currentPlayers}
+          queue={state.queue}
+          onAdd={addPlayer}
+          onRemove={removePlayer}
+        />
+
+        <Paper elevation={0} sx={{ p: 2.5 }}>
+          <Stack spacing={2}>
+            <Typography variant="h6">
+              Настройки игры
+            </Typography>
+
+            <FormControl fullWidth size="small">
+              <InputLabel id="max-wins-label">
+                Максимум побед подряд
+              </InputLabel>
+
+              <Select
+                labelId="max-wins-label"
+                value={state.settings.maxWins}
+                label="Максимум побед подряд"
+                onChange={event =>
+                  updateMaxWins(Number(event.target.value))
+                }
+              >
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(value => (
+                  <MenuItem key={value} value={value}>
+                    {value}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </Stack>
+        </Paper>
+      </Stack>
+    </Container>
+  );
+};
+
+export default App;
