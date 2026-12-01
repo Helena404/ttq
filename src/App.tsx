@@ -1,5 +1,6 @@
 
 import {
+  Box,
   Container,
   FormControl,
   InputLabel,
@@ -32,6 +33,15 @@ function App() {
       }}
     >
       <Stack spacing={2.5}>
+
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{
+            alignItems: 'end',
+            justifyContent: 'center',
+          }}
+        >
         <Typography
           variant="h3"
           align="center"
@@ -40,6 +50,17 @@ function App() {
         >
           Очередь
         </Typography>
+
+          <Box
+            component="img"
+            src={`${import.meta.env.BASE_URL}icon.svg`}
+            alt=""
+            sx={{
+              width: 50,
+              height: 50,
+            }}
+          />
+          </Stack>
         
         <CurrentGame
           players={state.players}
