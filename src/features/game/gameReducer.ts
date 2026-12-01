@@ -218,8 +218,8 @@ const handlePlayerWin = (
       currentPlayers: [],
       queue: [
         ...state.queue,
-        loserId,
         winnerId,
+        loserId,
       ],
     };
 
@@ -280,10 +280,7 @@ export const gameReducer = (
       return action.state;
 
     case 'RESET_GAME':
-      return createInitialGameState(
-        state.players,
-        state.settings,
-      );
+      return initialGameState;
 
     default:
       return state;

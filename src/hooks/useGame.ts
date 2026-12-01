@@ -106,5 +106,6 @@ export const useGame = () => {
     resetGame,
     undoLastAction,
     canUndo: undoStack.length > 0,
+    canReset: state !== initialGameState,
   };
 };

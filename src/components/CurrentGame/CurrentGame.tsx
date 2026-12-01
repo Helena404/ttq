@@ -53,8 +53,6 @@ export const CurrentGame = ({
 
             <Stack direction="row" spacing={2}>
               {activePlayers.map((player) => {
-                const isNearLimit = player.wins >= maxWins - 1;
-
                 return (
                   <Button
                     key={player.id}
@@ -74,12 +72,6 @@ export const CurrentGame = ({
                     <Typography variant="body2">
                       Побед: {player.wins} / {maxWins}
                     </Typography>
-
-                    {isNearLimit && (
-                      <Typography variant="caption">
-                        Последняя победа!
-                      </Typography>
-                    )}
                   </Button>
                 );
               })}

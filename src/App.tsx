@@ -12,6 +12,7 @@ import {
   Typography,
 } from '@mui/material';
 import UndoIcon from '@mui/icons-material/Undo';
+import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
 import { CurrentGame } from './components/CurrentGame';
 import { useGame } from './hooks/useGame';
 import { Queue } from './components/Queue';
@@ -26,6 +27,8 @@ function App() {
     updateMaxWins,
     canUndo,
     undoLastAction,
+    resetGame,
+    canReset,
   } = useGame();
 
   return (
@@ -120,6 +123,15 @@ function App() {
               disabled={!canUndo}
             >
               Отменить действие
+            </Button>
+             <Button
+              variant="outlined"
+              color="error"
+              startIcon={<DeleteForeverIcon />}
+              onClick={resetGame}
+              disabled={!canReset}
+            >
+              Сбросить игру
             </Button>
           </Stack>
         </Paper>
