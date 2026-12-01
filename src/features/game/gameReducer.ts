@@ -32,6 +32,10 @@ export type GameAction =
   | {
       type: 'UNDO_LAST_ACTION';
     }
+  | { 
+      type: 'RESTORE_STATE';
+      state: GameState;
+    }
   | {
       type: 'RESET_GAME';
     };
@@ -147,7 +151,6 @@ const handlePlayerWin = (
   winnerId: string,
   date: string,
 ): GameState => {
-  // Проверяем, что за столом действительно два участника
   if (
     state.currentPlayers.length !== 2 ||
     !state.currentPlayers.includes(winnerId)
@@ -176,7 +179,6 @@ const handlePlayerWin = (
   const isMaxWinsReached =
     newWins >= state.settings.maxWins;
 
-  // Записываем результат игры
   const newResult: GameResult = {
     winnerId,
     loserId,
@@ -188,7 +190,6 @@ const handlePlayerWin = (
     newResult,
   ];
 
-  // Обновляем количество побед участников
   const players = state.players.map(player => {
     if (player.id === winnerId) {
       return {
@@ -209,8 +210,6 @@ const handlePlayerWin = (
     return player;
   });
 
-  // Если победитель достиг лимита,
-  // оба участника отправляются в конец очереди
   if (isMaxWinsReached) {
     const newState: GameState = {
       ...state,
@@ -227,8 +226,6 @@ const handlePlayerWin = (
     return fillTable(newState);
   }
 
-  // Если лимит не достигнут,
-  // победитель остаётся за столом
   const newState: GameState = {
     ...state,
     players,
@@ -278,6 +275,9 @@ export const gameReducer = (
         },
       };
     }
+
+    case 'RESTORE_STATE':
+      return action.state;
 
     case 'RESET_GAME':
       return createInitialGameState(

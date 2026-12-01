@@ -1,6 +1,7 @@
 import type { GameState } from '../features/game/types';
 
 const STORAGE_KEY = 'ping-pong-queue';
+const HISTORY_KEY = 'ping-pong-queue-history';
 
 export const storage = {
   load(): GameState | null {
@@ -14,13 +15,39 @@ export const storage = {
   },
 
   save(state: GameState): void {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(state),
-    );
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(state),
+      );
+    } catch (error) {
+      console.error('Не удалось сохранить состояние игры:', error);
+    }
+  },
+
+  loadHistory(): GameState[] {
+    try {
+      const data = localStorage.getItem(HISTORY_KEY);
+
+      return data ? JSON.parse(data) : [];
+    } catch {
+      return [];
+    }
+  },
+
+  saveHistory(history: GameState[]): void {
+    try {
+      localStorage.setItem(
+        HISTORY_KEY,
+        JSON.stringify(history),
+      );
+    } catch (error) {
+      console.error('Не удалось сохранить историю игры:', error);
+    }
   },
 
   clear(): void {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(HISTORY_KEY);
   },
 };

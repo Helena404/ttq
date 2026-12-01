@@ -1,6 +1,7 @@
 
 import {
   Box,
+  Button,
   Container,
   FormControl,
   InputLabel,
@@ -10,6 +11,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
+import UndoIcon from '@mui/icons-material/Undo';
 import { CurrentGame } from './components/CurrentGame';
 import { useGame } from './hooks/useGame';
 import { Queue } from './components/Queue';
@@ -22,6 +24,8 @@ function App() {
     removePlayer,
     playerWon,
     updateMaxWins,
+    canUndo,
+    undoLastAction,
   } = useGame();
 
   return (
@@ -108,6 +112,15 @@ function App() {
                 ))}
               </Select>
             </FormControl>
+            <Button
+              variant="outlined"
+              color="primary"
+              startIcon={<UndoIcon />}
+              onClick={undoLastAction}
+              disabled={!canUndo}
+            >
+              Отменить действие
+            </Button>
           </Stack>
         </Paper>
       </Stack>

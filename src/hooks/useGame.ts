@@ -1,19 +1,53 @@
-
-import { useReducer } from 'react';
+import { useEffect, useReducer, useState } from 'react';
 
 import {
   gameReducer,
   initialGameState,
+  type GameAction,
 } from '../features/game/gameReducer';
+
+import { storage } from '../services/storage';
+import type { GameState } from '../features/game/types';
+
+const MAX_UNDO_STEPS = 20;
+
+type GameActionWithoutRestore = Exclude<
+  GameAction,
+  { type: 'RESTORE_STATE' }
+>;
 
 export const useGame = () => {
   const [state, dispatch] = useReducer(
     gameReducer,
     initialGameState,
+    (initialState) => storage.load() ?? initialState,
   );
 
+  const [undoStack, setUndoStack] = useState<GameState[]>(
+    () => storage.loadHistory(),
+  );
+
+  // Сохраняем текущее состояние
+  useEffect(() => {
+    storage.save(state);
+  }, [state]);
+
+  // Сохраняем историю отмены
+  useEffect(() => {
+    storage.saveHistory(undoStack);
+  }, [undoStack]);
+
+  // Выполняем действие с предварительным сохранением состояния
+  const dispatchWithUndo = (action: GameActionWithoutRestore) => {
+    setUndoStack((prev) =>
+      [...prev, state].slice(-MAX_UNDO_STEPS),
+    );
+
+    dispatch(action);
+  };
+
   const addPlayer = (name: string) => {
-    dispatch({
+    dispatchWithUndo({
       type: 'ADD_PLAYER',
       player: {
         id: crypto.randomUUID(),
@@ -24,14 +58,14 @@ export const useGame = () => {
   };
 
   const removePlayer = (playerId: string) => {
-    dispatch({
+    dispatchWithUndo({
       type: 'REMOVE_PLAYER',
       playerId,
     });
   };
 
   const playerWon = (winnerId: string) => {
-    dispatch({
+    dispatchWithUndo({
       type: 'PLAYER_WON',
       winnerId,
       date: new Date().toISOString(),
@@ -39,14 +73,28 @@ export const useGame = () => {
   };
 
   const updateMaxWins = (value: number) => {
-    dispatch({
+    dispatchWithUndo({
       type: 'UPDATE_MAX_WINS',
       value,
     });
   };
 
   const resetGame = () => {
-    dispatch({ type: 'RESET_GAME' });
+    dispatchWithUndo({ type: 'RESET_GAME' });
+  };
+
+  // Отменяем последнее действие
+  const undoLastAction = () => {
+    if (undoStack.length === 0) return;
+
+    const previousState = undoStack[undoStack.length - 1];
+
+    setUndoStack((prev) => prev.slice(0, -1));
+
+    dispatch({
+      type: 'RESTORE_STATE',
+      state: previousState,
+    });
   };
 
   return {
@@ -56,5 +104,7 @@ export const useGame = () => {
     playerWon,
     updateMaxWins,
     resetGame,
+    undoLastAction,
+    canUndo: undoStack.length > 0,
   };
 };

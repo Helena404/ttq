@@ -162,7 +162,7 @@ export const Players = ({
               variant="contained"
               color="secondary"
               onClick={() => setIsDialogOpen(true)}
-              endIcon={<Add />}
+              startIcon={<Add />}
             >
              Добавить
             </Button>
