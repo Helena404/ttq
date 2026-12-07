@@ -79,6 +79,13 @@ export const useGame = () => {
     });
   };
 
+  const reorderQueue = (queue: string[]) => {
+  dispatchWithUndo({
+    type: 'REORDER_QUEUE',
+    queue,
+  });
+};
+
   const resetGame = () => {
     dispatchWithUndo({ type: 'RESET_GAME' });
   };
@@ -103,6 +110,7 @@ export const useGame = () => {
     removePlayer,
     playerWon,
     updateMaxWins,
+    reorderQueue,
     resetGame,
     undoLastAction,
     canUndo: undoStack.length > 0,

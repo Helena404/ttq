@@ -17,6 +17,7 @@ import { CurrentGame } from './components/CurrentGame';
 import { useGame } from './hooks/useGame';
 import { Queue } from './components/Queue';
 import { Players } from './components/Players';
+import { theme } from './app/theme';
 
 function App() {
   const {
@@ -27,6 +28,7 @@ function App() {
     updateMaxWins,
     canUndo,
     undoLastAction,
+    reorderQueue,
     resetGame,
     canReset,
   } = useGame();
@@ -39,6 +41,17 @@ function App() {
         px: { xs: 2, sm: 3 },
       }}
     >
+      <Button
+              variant="outlined"
+              color="primary"
+              onClick={undoLastAction}
+              disabled={!canUndo}
+              sx={{
+                position: 'absolute',
+                top: 16,
+                left: 16,
+              }}
+            >{<UndoIcon />}</Button>
       <Stack spacing={2.5}>
 
         <Stack
@@ -79,6 +92,7 @@ function App() {
         <Queue
           players={state.players}
           queue={state.queue}
+          onReorder={reorderQueue}
         />
 
         <Players
@@ -115,15 +129,6 @@ function App() {
                 ))}
               </Select>
             </FormControl>
-            <Button
-              variant="outlined"
-              color="primary"
-              startIcon={<UndoIcon />}
-              onClick={undoLastAction}
-              disabled={!canUndo}
-            >
-              Отменить действие
-            </Button>
              <Button
               variant="outlined"
               color="error"

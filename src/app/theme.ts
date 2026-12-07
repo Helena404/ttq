@@ -4,7 +4,7 @@ export const theme = createTheme({
     mode: 'light',
 
     primary: {
-      main: '#760943',
+      main: '#4D062C',
       light: '#A64D7B',
       dark: '#4D062C',
       contrastText: '#ffffff',
@@ -22,7 +22,7 @@ export const theme = createTheme({
 
     text: {
       primary: '#2D1722',
-      secondary: '#806B75',
+      secondary: '#9d627f',
     },
 
     success: {
