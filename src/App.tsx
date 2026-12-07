@@ -17,7 +17,6 @@ import { CurrentGame } from './components/CurrentGame';
 import { useGame } from './hooks/useGame';
 import { Queue } from './components/Queue';
 import { Players } from './components/Players';
-import { theme } from './app/theme';
 
 function App() {
   const {
