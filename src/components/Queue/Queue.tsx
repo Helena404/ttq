@@ -199,8 +199,9 @@ export const Queue = ({
 
           {queuedPlayers.length > 1 && (
             <Button
-              size="small"
+              size="medium"
               onClick={handleEditToggle}
+              variant='outlined'
             >
               {
               isEditing
