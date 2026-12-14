@@ -32,9 +32,10 @@ export type GameAction =
   | {
       type: "UNDO_LAST_ACTION";
     }
+  | { type: "REORDER_PLAYERS"; playerIds: string[] }
   | {
-      type: "REORDER_QUEUE";
-      queue: string[];
+      type: "RENAME_PLAYERS";
+      updates: { id: string; name: string }[];
     }
   | {
       type: "RESTORE_STATE";
@@ -233,9 +234,9 @@ export const gameReducer = (
       };
     }
 
-    case "REORDER_QUEUE": {
-      const currentIds = [...state.queue].sort();
-      const nextIds = [...action.queue].sort();
+    case "REORDER_PLAYERS": {
+      const currentIds = [...state.players.map((player) => player.id)].sort();
+      const nextIds = [...action.playerIds].sort();
 
       const isSamePlayers =
         currentIds.length === nextIds.length &&
@@ -245,7 +246,23 @@ export const gameReducer = (
 
       return {
         ...state,
-        queue: action.queue,
+        currentPlayers: action.playerIds.slice(0, 2),
+        queue: action.playerIds.slice(2),
+      };
+    }
+
+    case "RENAME_PLAYERS": {
+      const updates = new Map(
+        action.updates.map(({ id, name }) => [id, name.trim()]),
+      );
+
+      return {
+        ...state,
+        players: state.players.map((player) => {
+          const newName = updates.get(player.id);
+
+          return newName ? { ...player, name: newName } : player;
+        }),
       };
     }
 

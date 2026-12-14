@@ -61,10 +61,11 @@ export const CurrentGame = ({
                     onClick={() => onPlayerWon(player.id)}
                     sx={{
                       minHeight: 120,
-                      display: "flex",
                       flexDirection: "column",
                       gap: 1,
                       textTransform: "none",
+                      display: "block",
+                      overflowWrap: "break-word",
                     }}
                   >
                     <Typography variant="h4">{player.name}</Typography>

@@ -3,22 +3,18 @@ import {
   Button,
   Container,
   FormControl,
-  IconButton,
   InputLabel,
   MenuItem,
   Paper,
   Select,
   Stack,
-  Tooltip,
   Typography,
 } from "@mui/material";
 
-import UndoIcon from "@mui/icons-material/Undo";
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 
 import { CurrentGame } from "./components/CurrentGame";
 import { Queue } from "./components/Queue";
-import { Players } from "./components/Players";
 import { useGame } from "./hooks/useGame";
 
 function App() {
@@ -30,7 +26,8 @@ function App() {
     updateMaxWins,
     canUndo,
     undoLastAction,
-    reorderQueue,
+    reorderPlayers,
+    renamePlayers,
     resetGame,
     canReset,
   } = useGame();
@@ -61,18 +58,7 @@ function App() {
               justifyContent: "center",
             }}
           >
-            <Tooltip title="Отменить последнее действие">
-              <span>
-                <IconButton
-                  color="primary"
-                  onClick={undoLastAction}
-                  disabled={!canUndo}
-                  aria-label="Отменить последнее действие"
-                >
-                  <UndoIcon />
-                </IconButton>
-              </span>
-            </Tooltip>
+
 
             <Typography
               variant="h3"
@@ -104,16 +90,14 @@ function App() {
 
         <Queue
           players={state.players}
-          queue={state.queue}
-          onReorder={reorderQueue}
-        />
-
-        <Players
-          players={state.players}
           currentPlayers={state.currentPlayers}
           queue={state.queue}
+          onReorder={reorderPlayers}
+          onRename={renamePlayers}
           onAdd={addPlayer}
           onRemove={removePlayer}
+          canUndo={canUndo}
+          undoLastAction={undoLastAction}
         />
 
         <Paper elevation={0} sx={{ p: 2.5 }}>

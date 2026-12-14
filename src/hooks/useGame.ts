@@ -79,10 +79,19 @@ export const useGame = () => {
     });
   };
 
-  const reorderQueue = (queue: string[]) => {
+const reorderPlayers = (playerIds: string[]) => {
   dispatchWithUndo({
-    type: 'REORDER_QUEUE',
-    queue,
+    type: 'REORDER_PLAYERS',
+    playerIds,
+  });
+};
+
+const renamePlayers = (
+  updates: { id: string; name: string }[],
+) => {
+  dispatchWithUndo({
+    type: 'RENAME_PLAYERS',
+    updates,
   });
 };
 
@@ -110,7 +119,8 @@ export const useGame = () => {
     removePlayer,
     playerWon,
     updateMaxWins,
-    reorderQueue,
+    reorderPlayers,
+    renamePlayers,
     resetGame,
     undoLastAction,
     canUndo: undoStack.length > 0,

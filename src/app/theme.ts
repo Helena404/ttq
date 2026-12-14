@@ -12,7 +12,7 @@ export const theme = createTheme({
 
     secondary: {
       main: '#FFB6C1',
-      contrastText: '#760943',
+      contrastText: '#56002e',
     },
 
     background: {
