@@ -321,14 +321,13 @@ export const Queue = ({
     disabled={!canUndo}
     variant="outlined"
     color="primary"
-    startIcon={<UndoIcon />}
     sx={{
       minWidth: 0,
       px: 1.5,
       whiteSpace: 'nowrap',
     }}
   >
-    Отменить
+    <UndoIcon />
   </Button>
 
   {orderedPlayers.length > 0 && (
@@ -337,7 +336,6 @@ export const Queue = ({
       onClick={handleEditToggle}
       variant={'contained'}
       color={isEditing ? 'success' : 'primary'}
-      startIcon={isEditing ? <Done /> : <EditNote />}
       disabled={isEditing && hasEmptyName}
       sx={{
         minWidth: 0,
@@ -345,7 +343,7 @@ export const Queue = ({
         whiteSpace: 'nowrap',
       }}
     >
-      {isEditing ? 'Готово' : 'Изменить'}
+      {isEditing ? <Done /> : <EditNote />}
     </Button>
   )}
 </Stack>
